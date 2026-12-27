@@ -12,6 +12,8 @@ import {
 } from 'playwright-core'
 
 import { message } from './message.mts'
+import { gifScale } from './scale.mts'
+import { arrangeExplorer } from './workbench.mts'
 
 type GifStage = Readonly<{
   executablePath: string
@@ -25,7 +27,12 @@ type GifSession = Readonly<{ app: ElectronApplication; page: Page }>
 
 const vscodeVersion = '1.151.1'
 
-const viewportSize = { height: 640, width: 800 } as const
+const screenMetric = {
+  deviceScaleFactor: 0,
+  height: 686,
+  mobile: false,
+  width: 700,
+} as const
 
 const startSettleMs = 2000
 
@@ -53,11 +60,6 @@ const demoFileList = [
       '  return (cents / 100).toFixed(2)\n}\n',
   ],
   ['src/index.ts', "export const shopName = 'Demo'\n"],
-  [
-    'src/user/address.ts',
-    'export type Address = { city: string; street: string }\n',
-  ],
-  ['src/user/user.ts', 'export type User = { email: string; name: string }\n'],
   [
     'src/util/date.ts',
     'export function formatDate(date: Date): string {\n' +
@@ -189,6 +191,7 @@ async function openGifSession(
       `--user-data-dir=${userPath}`,
       `--extensions-dir=${stage.extensionPath}`,
       '--disable-features=CalculateNativeWinOcclusion',
+      `--force-device-scale-factor=${String(gifScale)}`,
       '--disable-workspace-trust',
       '--skip-welcome',
       '--skip-release-notes',
@@ -198,11 +201,14 @@ async function openGifSession(
     executablePath: stage.executablePath,
   })
   const page = await app.firstWindow()
-  await page.setViewportSize(viewportSize)
+  const session = await page.context().newCDPSession(page)
+  await session.send('Emulation.setDeviceMetricsOverride', screenMetric)
   await page
     .locator('.explorer-folders-view .monaco-list-row')
     .first()
     .waitFor()
+  await page.waitForTimeout(startSettleMs)
+  await arrangeExplorer(page)
   await page.waitForTimeout(startSettleMs)
   return { app, page }
 }

@@ -11,7 +11,7 @@ import { openGifSession, writeGifStage } from '../stage.mts'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 
-const recorderRest = { left: 560, top: 320 } as const
+const recorderRest = { left: 520, top: 320 } as const
 
 const { positionals: nameList } = parseArgs({ allowPositionals: true })
 

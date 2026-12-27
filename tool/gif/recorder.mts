@@ -4,6 +4,7 @@ import { type GifPoint, drawCursor, drawRing } from './cursor.mts'
 import type { GifFrame } from './frame.mts'
 import { readGifImage } from './image.mts'
 import { message } from './message.mts'
+import { gifScale } from './scale.mts'
 
 type GifMouseButton = 'left' | 'right'
 
@@ -69,6 +70,10 @@ function readCorner(box: GifBox): GifPoint {
     left: Math.round(box.left + box.width - cornerInset),
     top: Math.round(box.top + box.height - cornerInset),
   }
+}
+
+function scalePoint({ left, top }: GifPoint): GifPoint {
+  return { left: left * gifScale, top: top * gifScale }
 }
 
 function isSamePoint(one: GifPoint, other: GifPoint): boolean {
@@ -146,11 +151,12 @@ class GifRecorder {
   }
 
   async #capture(delayMs: number, isClick: boolean): Promise<undefined> {
-    const image = readGifImage(await this.#page.screenshot({ scale: 'css' }))
+    const image = readGifImage(await this.#page.screenshot())
+    const point = scalePoint(this.#point)
     if (isClick) {
-      drawRing(image, this.#point)
+      drawRing(image, point)
     }
-    drawCursor(image, this.#point)
+    drawCursor(image, point)
     this.#frameList.push({ delayMs, image })
   }
 
