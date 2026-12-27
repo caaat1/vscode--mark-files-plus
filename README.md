@@ -53,6 +53,14 @@ The color used to mark files can be changed by modifying the following key in yo
 }
 ```
 
+## More extensions
+
+I also make these:
+
+- [Empty File & Folder Highlighter](https://marketplace.visualstudio.com/items?itemName=fibber.empty-file-highlighter-plus): see in the explorer which files and folders are empty.
+- [Lock/Unlock All Editor Groups](https://marketplace.visualstudio.com/items?itemName=fibber.lock-all-groups): keep files from opening in the wrong place by locking all editor groups at once, floating windows included.
+- [Workbench Color Editor](https://marketplace.visualstudio.com/items?itemName=fibber.workbench-color-customizations): change the colors of VS Code's window with sliders and see the result as you go.
+
 ## Release Notes
 
 Check [CHANGELOG.md](CHANGELOG.md)
