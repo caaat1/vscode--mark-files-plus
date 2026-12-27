@@ -8,7 +8,13 @@ type GifPalette = Readonly<{
 
 type GifRgb = readonly [number, number, number]
 
+type GifTally = Readonly<{ count: number; pixel: number }>
+
+type GifLoss = Readonly<{ count: number; gap: number; pixel: number }>
+
 const paletteColorCount = 255
+
+const commonColorCount = 175
 
 const channelSize = 256
 
@@ -27,6 +33,42 @@ function measureDistance(left: GifRgb, right: GifRgb): number {
     leftGreen - rightGreen,
     leftBlue - rightBlue
   )
+}
+
+function measureGap(pixel: number, colorList: readonly number[]): number {
+  const rgb = splitPixel(pixel)
+  return Math.min(
+    ...colorList.map((color) => measureDistance(rgb, splitPixel(color)))
+  )
+}
+
+function measureLoss({ count, gap }: GifLoss): number {
+  return gap * Math.sqrt(count)
+}
+
+function listPaletteColor(tallyList: readonly GifTally[]): number[] {
+  const colorList = tallyList
+    .toSorted((left, right) => right.count - left.count)
+    .slice(0, commonColorCount)
+    .map(({ pixel }) => pixel)
+  let lossList: readonly GifLoss[] = tallyList.map(({ count, pixel }) => ({
+    count,
+    gap: measureGap(pixel, colorList),
+    pixel,
+  }))
+  while (colorList.length < Math.min(paletteColorCount, tallyList.length)) {
+    const [worst] = lossList.toSorted(
+      (left, right) => measureLoss(right) - measureLoss(left)
+    )
+    const added = worst?.pixel ?? 0
+    colorList.push(added)
+    lossList = lossList.map(({ count, gap, pixel }) => ({
+      count,
+      gap: Math.min(gap, measureGap(pixel, [added])),
+      pixel,
+    }))
+  }
+  return colorList
 }
 
 function findNearest(pixel: number, colorList: readonly number[]): number {
@@ -60,10 +102,9 @@ function countPixel(changeList: readonly GifChange[]): Map<number, number> {
 
 function buildGifPalette(changeList: readonly GifChange[]): GifPalette {
   const countMap = countPixel(changeList)
-  const colorList = [...countMap]
-    .toSorted(([, leftCount], [, rightCount]) => rightCount - leftCount)
-    .slice(0, paletteColorCount)
-    .map(([pixel]) => pixel)
+  const colorList = listPaletteColor(
+    [...countMap].map(([pixel, count]) => ({ count, pixel }))
+  )
   const indexMap = new Map(
     countMap
       .keys()

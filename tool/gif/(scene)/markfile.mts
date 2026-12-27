@@ -7,7 +7,7 @@ import {
   locateMenuItem,
 } from '../workbench.mts'
 
-const expandList = ['doc', 'src', 'cart', 'util'] as const
+const expandList = ['doc', 'src', 'cart'] as const
 
 const startHoldMs = 1200
 

@@ -19,6 +19,8 @@ const keyHoldMs = 400
 
 const listHoldMs = 900
 
+const commandSettleMs = 1200
+
 const resultHoldMs = 1800
 
 const endHoldMs = 3200
@@ -65,7 +67,16 @@ async function runPaletteCommand(
   await locateQuickInput(recorder.page).waitFor()
   await recorder.type(query)
   await recorder.hold(listHoldMs)
-  await recorder.press('Enter', resultHoldMs)
+  await recorder.page.keyboard.press('Enter')
+  await recorder.page.waitForTimeout(commandSettleMs)
+  await recorder.hold(resultHoldMs)
+}
+
+async function exportMark(recorder: GifRecorder): Promise<undefined> {
+  await runPaletteCommand(recorder, 'export marked')
+  await recorder.press('Enter', keyHoldMs)
+  await locateExplorerRow(recorder.page, 'scope.txt').waitFor()
+  await recorder.hold(resultHoldMs)
 }
 
 async function editScopeFile(recorder: GifRecorder): Promise<undefined> {
@@ -81,8 +92,7 @@ async function editScopeFile(recorder: GifRecorder): Promise<undefined> {
 async function play(recorder: GifRecorder): Promise<undefined> {
   await prepare(recorder)
   await recorder.hold(startHoldMs)
-  await runPaletteCommand(recorder, 'export marked')
-  await recorder.press('Enter', resultHoldMs)
+  await exportMark(recorder)
   await editScopeFile(recorder)
   await runPaletteCommand(recorder, 'reload marked')
   await recorder.choose(

@@ -1,4 +1,5 @@
 import { type GifImage, rgbaChannelCount } from './image.mts'
+import { gifScale } from './scale.mts'
 
 type GifPoint = Readonly<{ left: number; top: number }>
 
@@ -44,9 +45,13 @@ const ringBlue = 0xeb
 
 const ringColor: GifColor = [ringRed, ringGreen, ringBlue]
 
-const ringRadius = 11
+const ringBaseRadius = 11
 
-const ringThickness = 2
+const ringRadius = ringBaseRadius * gifScale
+
+const ringBaseThickness = 2
+
+const ringThickness = ringBaseThickness * gifScale
 
 function isInside(image: GifImage, point: GifPoint): boolean {
   return (
@@ -77,9 +82,11 @@ function readCursorColor(mark: string | undefined): GifColor | undefined {
 }
 
 function drawCursor(image: GifImage, point: GifPoint): void {
-  for (const [row, text] of cursorRowList.entries()) {
-    for (let column = 0; column < text.length; column += 1) {
-      const color = readCursorColor(text.at(column))
+  const height = cursorRowList.length * gifScale
+  for (let row = 0; row < height; row += 1) {
+    const text = cursorRowList.at(Math.floor(row / gifScale)) ?? ''
+    for (let column = 0; column < text.length * gifScale; column += 1) {
+      const color = readCursorColor(text.at(Math.floor(column / gifScale)))
       if (color !== undefined) {
         paint(image, { left: point.left + column, top: point.top + row }, color)
       }
