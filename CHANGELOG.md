@@ -5,6 +5,12 @@ All notable changes to "Mark & Pin Files", called "Mark Files Plus" until 2.5.0,
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.2] - 2026-12-27
+
+### Added
+
+- The README links to the author's other extensions, and its animations are easier to read and show the Marked Files view. The extension itself is unchanged.
+
 ## [2.5.1] - 2026-12-25
 
 ### Changed
@@ -159,6 +165,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - 2023-03-12
 
+[2.5.2]: https://github.com/caaat1/vscode--markfiles/compare/v2.5.1...v2.5.2
 [2.5.1]: https://github.com/caaat1/vscode--markfiles/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/caaat1/vscode--markfiles/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/caaat1/vscode--markfiles/compare/v2.3.1...v2.4.0
