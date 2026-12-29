@@ -12,7 +12,7 @@ await rm(new URL('../../../out/', import.meta.url), {
   force: true,
   recursive: true,
 })
-await mkdir(new URL('../../../vsix/', import.meta.url), { recursive: true })
+await mkdir('vsix', { recursive: true })
 await createVSIX({
   cwd: root,
   packagePath: path.join(root, 'vsix', `${packageJson.version}.vsix`),
