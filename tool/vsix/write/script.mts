@@ -1,4 +1,4 @@
-import { rm } from 'node:fs/promises'
+import { mkdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -12,6 +12,7 @@ await rm(new URL('../../../out/', import.meta.url), {
   force: true,
   recursive: true,
 })
+await mkdir(new URL('../../../vsix/', import.meta.url), { recursive: true })
 await createVSIX({
   cwd: root,
   packagePath: path.join(root, 'vsix', `${packageJson.version}.vsix`),
