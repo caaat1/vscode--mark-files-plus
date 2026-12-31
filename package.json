@@ -348,7 +348,7 @@
     "watch": "tsc -watch -p tsconfig.build.json"
   },
   "devDependencies": {
-    "@fibber/eslint-config-taut": "github:caaat1/eslint--config--taut#v0.1.17",
+    "@fibber/eslint-config-taut": "github:caaat1/eslint--config--taut#v0.1.18",
     "@types/mocha": "^10.0.1",
     "@types/node": "^22.20.8",
     "@types/omggif": "1.0.5",

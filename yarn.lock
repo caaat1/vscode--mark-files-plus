@@ -267,18 +267,18 @@
     "@eslint/core" "^1.2.1"
     levn "^0.4.1"
 
-"@fibber/eslint-config-taut@github:caaat1/eslint--config--taut#v0.1.17":
-  version "0.1.17"
-  resolved "https://codeload.github.com/caaat1/eslint--config--taut/tar.gz/c0d28f87f1409fd1d876c051a6fbfc5e4020dbc6"
+"@fibber/eslint-config-taut@github:caaat1/eslint--config--taut#v0.1.18":
+  version "0.1.18"
+  resolved "https://codeload.github.com/caaat1/eslint--config--taut/tar.gz/cfd2e436ccad77ddf4994177e40ea275158fc442"
   dependencies:
     "@eslint-community/eslint-plugin-eslint-comments" "4.8.1"
     "@eslint/json" "2.1.1"
     "@eslint/markdown" "9.0.0"
-    "@eslint/plugin-kit" "0.7.3"
     "@stylistic/eslint-plugin" "6.0.1"
     "@typescript-eslint/eslint-plugin" "8.72.2"
     "@typescript-eslint/parser" "8.72.2"
     "@typescript-eslint/utils" "8.72.2"
+    eslint-decision "0.2.0"
     eslint-import-resolver-typescript "4.4.5"
     eslint-plugin-de-morgan "2.3.0"
     eslint-plugin-import-x "4.18.1"
@@ -1754,6 +1754,13 @@ eslint-compat-utils@^0.5.1:
   integrity sha512-3z3vFexKIEnjHE3zCMRo6fn/e44U7T1khUjg+Hp0ZQMCigh28rALD0nPFBcGZuiLC5rLZa2ubQHDRln09JfU2Q==
   dependencies:
     semver "^7.5.4"
+
+eslint-decision@0.2.0:
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/eslint-decision/-/eslint-decision-0.2.0.tgz#54311ec0ee7040d4dbaf1aebb2d8b2ee9e28530a"
+  integrity sha512-e3DhtPeYpTPReqYDgClfQg+n8x6MsVsCm71Ksrki/0NbwyJJ4FH+WLITaIeYShxbyxNuemdonsaZA+j+suKO3Q==
+  dependencies:
+    "@eslint/plugin-kit" "0.7.3"
 
 eslint-import-context@^0.1.8, eslint-import-context@^0.1.9:
   version "0.1.9"
